@@ -12,10 +12,12 @@ export const profile = {
   whatsapp: "https://wa.me/919925147151?text=Hi%20Mithilesh%2C%20I%20saw%20your%20portfolio!",
   location: "Surat, Gujarat",
   mapUrl: "https://www.google.com/maps/search/?api=1&query=Surat%2C%20Gujarat",
-  // Contact form key comes from .env (VITE_WEB3FORMS_KEY). Empty -> form opens the mail app.
-  web3formsKey: import.meta.env.VITE_WEB3FORMS_KEY || "",
+  // Contact form key comes from .env (NEXT_PUBLIC_WEB3FORMS_KEY). Empty -> form opens the mail app.
+  web3formsKey: process.env.NEXT_PUBLIC_WEB3FORMS_KEY || "",
   resume: "/Mithilesh_Patil_Resume.pdf?v=5",
-  photo: "/photo.webp",
+  photo: "/photo.jpg",
+  // square head-and-shoulders crop for small avatars
+  avatar: "/avatar.jpg",
   summary:
     "Frontend Developer at DCPL Technology Pvt. Ltd., building scalable ReactJS applications and enterprise-grade admin panels across CRM, logistics, banking and healthcare. I care about clean component architecture, airtight RBAC, smooth real-time UI and responsive Bootstrap-powered interfaces.",
 };
@@ -85,8 +87,6 @@ export const projects = [
     title: "Harson Exim Admin Panel",
     image: "/projects/harson.webp",
     domain: "Logistics",
-    color: "from-violet-500 to-fuchsia-500",
-    accent: "#a855f7",
     blurb: "End-to-end freight & clearing job management for a logistics business.",
     points: [
       "Freight & Clearing Job Management with multi-step workflows, booking management and real-time document tracking.",
@@ -101,8 +101,6 @@ export const projects = [
     title: "CRM Admin Panel",
     image: "/projects/crm.webp",
     domain: "Sales / CRM",
-    color: "from-cyan-400 to-blue-500",
-    accent: "#22d3ee",
     blurb: "One place for leads, contacts and complex sales workflows.",
     points: [
       "Centralised leads, contacts and multi-stage sales workflows to streamline team operations.",
@@ -116,8 +114,6 @@ export const projects = [
     title: "BKN Admin Panel",
     image: "/projects/bkn.webp",
     domain: "Banking / Enterprise",
-    color: "from-amber-400 to-orange-500",
-    accent: "#f59e0b",
     blurb: "Enterprise portal for purchase orders, sales and multi-branch operations.",
     points: [
       "Manages purchase orders, sales and multi-branch business operations at scale.",
@@ -131,8 +127,6 @@ export const projects = [
     title: "Appointment Admin Panel",
     image: "/projects/appointment.webp",
     domain: "Healthcare",
-    color: "from-emerald-400 to-teal-500",
-    accent: "#10b981",
     blurb: "Clinic scheduling platform for doctors, patients and treatments.",
     points: [
       "High-performance scheduling platform managing doctors, patients and treatments.",
@@ -141,6 +135,38 @@ export const projects = [
       "Dynamic patient forms wired to centralised state for instant, secure sync.",
     ],
     tags: ["React", "Drag & Drop", "Calendar", "Automation", "Forms"],
+  },
+  // Projects with a `live` URL are public websites (not DCPL work): the card links to the
+  // live site, and they are left out of the DCPL "Products delivered" list.
+  {
+    title: "GlamHuman Home Salon",
+    image: "/projects/glamhuman.webp",
+    live: "https://glamhuman.vercel.app",
+    domain: "Beauty / Booking",
+    blurb: "Home-salon booking website for certified beauticians across Surat.",
+    points: [
+      "Multi-step booking form with custom date & time pickers, multi-service selection and progress tracking.",
+      "Booking API that emails the salon, logs every booking to Google Sheets and sends a WhatsApp confirmation.",
+      "Weekly offers picked automatically from the price list every Monday, shown as banner, slider and popup.",
+      "Rate-limited, validated bookings with auto-generated booking references.",
+      "Local SEO: structured data, sitemap, dynamic Open Graph image and a swipeable photo gallery.",
+    ],
+    tags: ["Next.js", "Booking API", "Nodemailer", "Google Sheets", "SEO"],
+  },
+  {
+    title: "Shiv Shakti Pan Center",
+    image: "/projects/shivshakti.webp",
+    live: "https://shiv-shakti-pan-center.vercel.app",
+    domain: "Local Business",
+    blurb: "Bilingual website for a pan shop in Navagam, Surat — running since 1986.",
+    points: [
+      "Gujarati-first site with a one-tap Hinglish toggle, remembered without any language flash on load.",
+      "Interactive \"Paan Studio\" to build your own paan — pick the leaf and style and watch it come together.",
+      "Full menu for paan, mava, sopari, cold drinks and shop essentials, with combos and image sliders.",
+      "Live open / closed status from shop hours, plus canvas particle effects and scroll animations.",
+      "Local-business structured data, FAQ schema and Google Maps for search visibility.",
+    ],
+    tags: ["Next.js", "Framer Motion", "Bilingual", "Canvas", "Local SEO"],
   },
 ];
 

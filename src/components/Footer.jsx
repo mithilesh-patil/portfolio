@@ -1,3 +1,5 @@
+"use client";
+
 import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import { FiClock } from "react-icons/fi";
@@ -23,8 +25,10 @@ function LocalTime() {
       minute: "2-digit",
       second: "2-digit",
     });
-  const [time, setTime] = useState(fmt);
+  // Placeholder on the server so the prerendered HTML doesn't carry a stale build-time clock.
+  const [time, setTime] = useState("--:--:--");
   useEffect(() => {
+    setTime(fmt());
     const id = setInterval(() => setTime(fmt()), 1000);
     return () => clearInterval(id);
   }, []);
@@ -55,7 +59,7 @@ export default function Footer() {
                   onClick={() => scrollTo(q.id)}
                   className="group flex items-center gap-2 text-white/70 transition-colors hover:text-white"
                 >
-                  <span className="h-px w-0 bg-violet-400 transition-all duration-300 group-hover:w-4" />
+                  <span className="h-px w-0 bg-accent-400 transition-all duration-300 group-hover:w-4" />
                   {q.label}
                 </button>
               </li>
@@ -74,7 +78,7 @@ export default function Footer() {
                 aria-label={s.label}
                 title={s.label}
                 whileHover={{ y: -4, rotate: -6 }}
-                className="glass flex h-11 w-11 items-center justify-center rounded-xl text-white/75 transition-colors hover:bg-gradient-to-br hover:from-violet-500 hover:to-cyan-400 hover:text-snow"
+                className="glass flex h-11 w-11 items-center justify-center rounded-xl text-white/75 transition-colors hover:bg-gradient-to-br hover:from-accent-500 hover:to-glow-400 hover:text-on-accent"
               >
                 <s.icon />
               </motion.a>

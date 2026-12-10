@@ -1,3 +1,5 @@
+"use client";
+
 import { useEffect, useState } from "react";
 import { motion, useMotionValue, useSpring } from "framer-motion";
 
@@ -60,7 +62,7 @@ export default function Cursor() {
       />
       {/* dot */}
       <motion.div
-        className="pointer-events-none fixed left-0 top-0 z-[91] h-1.5 w-1.5 rounded-full bg-violet-300"
+        className="pointer-events-none fixed left-0 top-0 z-[91] h-1.5 w-1.5 rounded-full bg-accent-300"
         style={{ x, y, translateX: "-50%", translateY: "-50%" }}
         animate={{ scale: hover ? 0 : 1, opacity: visible ? 1 : 0 }}
       />

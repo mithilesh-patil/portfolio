@@ -1,3 +1,5 @@
+"use client";
+
 import { FiMail, FiPhone, FiMapPin } from "react-icons/fi";
 import { FaLinkedinIn, FaGithub, FaWhatsapp } from "react-icons/fa";
 import { profile } from "../data";

@@ -1,3 +1,5 @@
+"use client";
+
 import { useEffect, useRef, useState } from "react";
 import { motion, useInView, useMotionValue, useSpring, animate } from "framer-motion";
 
@@ -10,14 +12,25 @@ export const scrollTo = (id) => {
 
 export function Logo({ onClick }) {
   return (
-    <button onClick={onClick} className="group flex items-center gap-3" aria-label="Mithilesh Patil — home">
-      <span className="relative flex h-10 w-10 items-center justify-center overflow-hidden rounded-xl bg-gradient-to-br from-violet-500 to-cyan-400 font-display text-lg font-bold text-snow shadow-lg shadow-violet-500/30 transition-transform duration-500 group-hover:rotate-[8deg] group-hover:scale-105">
-        M
-        <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/40 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
-      </span>
-      <span className="text-left leading-tight">
-        <span className="block font-display text-[15px] font-semibold tracking-tight text-white">Mithilesh Patil</span>
-        <span className="block text-[11px] uppercase tracking-[0.2em] text-white/45">Frontend Developer</span>
+    <button
+      onClick={onClick}
+      className="group flex shrink-0 items-center gap-2.5 sm:gap-3"
+      aria-label="Mithilesh Patil — home"
+    >
+      <img
+        src="/logo.svg"
+        alt=""
+        width={57}
+        height={39}
+        className="h-8 w-[47px] sm:h-[39px] sm:w-[57px] drop-shadow-[0_4px_12px_rgba(212,21,20,0.25)] transition-transform duration-500 group-hover:scale-105"
+      />
+      <span className="whitespace-nowrap text-left leading-tight">
+        <span className="block font-display text-[15px] font-semibold tracking-tight text-white">
+          Mithilesh Patil
+        </span>
+        <span className="block text-[10px] uppercase tracking-[0.14em] text-white/45 sm:text-[11px] sm:tracking-[0.2em]">
+          Frontend Developer
+        </span>
       </span>
     </button>
   );
@@ -50,7 +63,11 @@ export function SplitText({ text, className = "", delay = 0, stagger = 0.03 }) {
             className="inline-block"
             initial={{ y: "110%" }}
             animate={inView ? { y: 0 } : { y: "110%" }}
-            transition={{ duration: 0.8, delay: delay + wi * stagger * 3, ease: [0.22, 1, 0.36, 1] }}
+            transition={{
+              duration: 0.8,
+              delay: delay + wi * stagger * 3,
+              ease: [0.22, 1, 0.36, 1],
+            }}
           >
             {word}&nbsp;
           </motion.span>
@@ -64,9 +81,9 @@ export function SectionTitle({ index, kicker, title }) {
   return (
     <div className="mb-10 md:mb-16">
       <Reveal>
-        <p className="mb-4 flex items-center gap-3 font-display text-xs uppercase tracking-[0.2em] sm:text-sm sm:tracking-[0.3em] text-violet-300">
+        <p className="mb-4 flex items-center gap-3 font-display text-xs uppercase tracking-[0.2em] sm:text-sm sm:tracking-[0.3em] text-accent-300">
           <span className="text-white/40">{index}</span>
-          <span className="h-px w-10 bg-gradient-to-r from-violet-400 to-transparent" />
+          <span className="h-px w-10 bg-gradient-to-r from-accent-400 to-transparent" />
           {kicker}
         </p>
       </Reveal>
@@ -109,7 +126,11 @@ export function Counter({ to, suffix = "" }) {
   const [val, setVal] = useState(0);
   useEffect(() => {
     if (!inView) return;
-    const c = animate(0, to, { duration: 2, ease: "easeOut", onUpdate: (v) => setVal(Math.round(v)) });
+    const c = animate(0, to, {
+      duration: 2,
+      ease: "easeOut",
+      onUpdate: (v) => setVal(Math.round(v)),
+    });
     return () => c.stop();
   }, [inView, to]);
   return (

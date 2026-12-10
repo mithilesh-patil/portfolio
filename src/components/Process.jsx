@@ -1,3 +1,5 @@
+"use client";
+
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { FiSearch, FiPenTool, FiCode, FiZap } from "react-icons/fi";
@@ -41,7 +43,7 @@ export default function Process() {
           <div className="absolute left-0 right-0 top-8 hidden h-px bg-white/10 lg:block" />
           <motion.div
             style={{ width }}
-            className="absolute left-0 top-8 hidden h-px bg-gradient-to-r from-violet-500 via-fuchsia-500 to-cyan-400 lg:block"
+            className="absolute left-0 top-8 hidden h-px bg-gradient-to-r from-accent-500 via-glow-300 to-glow-400 lg:block"
           />
 
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
@@ -50,10 +52,10 @@ export default function Process() {
                 <div className="group relative">
                   <motion.div
                     whileHover={{ scale: 1.1, rotate: -6 }}
-                    className="relative z-10 mb-6 flex h-16 w-16 items-center justify-center rounded-2xl border border-white/10 bg-panel text-2xl text-violet-300 shadow-lg shadow-black/40 transition-colors group-hover:border-violet-400/50 group-hover:text-white"
+                    className="relative z-10 mb-6 flex h-16 w-16 items-center justify-center rounded-2xl border border-white/10 bg-panel text-2xl text-accent-300 shadow-lg shadow-black/40 transition-colors group-hover:border-accent-400/50 group-hover:text-white"
                   >
                     <s.icon />
-                    <span className="absolute -right-2 -top-2 flex h-6 w-6 items-center justify-center rounded-full bg-gradient-to-br from-violet-500 to-cyan-400 font-display text-[11px] font-bold text-snow">
+                    <span className="absolute -right-2 -top-2 flex h-6 w-6 items-center justify-center rounded-full bg-gradient-to-br from-accent-500 to-glow-400 font-display text-[11px] font-bold text-on-accent">
                       {i + 1}
                     </span>
                   </motion.div>

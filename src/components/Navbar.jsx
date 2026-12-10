@@ -1,10 +1,7 @@
+"use client";
+
 import { useEffect, useState } from "react";
-import {
-  AnimatePresence,
-  motion,
-  useMotionValueEvent,
-  useScroll,
-} from "framer-motion";
+import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "framer-motion";
 import { FiDownload } from "react-icons/fi";
 import { profile } from "../data";
 import { Logo, scrollTo } from "./ui";
@@ -20,33 +17,32 @@ const links = [
   { id: "#contact", label: "Contact" },
 ];
 
+// The active link is the last section whose top has passed this line (a third of the way down).
+// Sections without a link (Process, Education) keep the link above them lit; the hero lights none.
+function currentSection() {
+  const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+  if (atBottom) return links[links.length - 1].id;
+  const line = window.innerHeight / 3;
+  let current = "";
+  for (const l of links) {
+    const el = document.querySelector(l.id);
+    if (el && el.getBoundingClientRect().top <= line) current = l.id;
+  }
+  return current;
+}
+
 export default function Navbar() {
   const { scrollY } = useScroll();
-  const [hidden, setHidden] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("");
 
   useMotionValueEvent(scrollY, "change", (v) => {
-    const prev = scrollY.getPrevious() ?? 0;
-    setHidden(v > prev && v > 200 && !open);
     setScrolled(v > 40);
+    setActive(currentSection());
   });
 
-  useEffect(() => {
-    const obs = new IntersectionObserver(
-      (entries) =>
-        entries.forEach(
-          (e) => e.isIntersecting && setActive("#" + e.target.id),
-        ),
-      { rootMargin: "-45% 0px -50% 0px" },
-    );
-    links.forEach((l) => {
-      const el = document.querySelector(l.id);
-      if (el) obs.observe(el);
-    });
-    return () => obs.disconnect();
-  }, []);
+  useEffect(() => setActive(currentSection()), []);
 
   const go = (id) => {
     setOpen(false);
@@ -55,11 +51,7 @@ export default function Navbar() {
 
   return (
     <>
-      <motion.header
-        animate={{ y: hidden ? "-120%" : 0 }}
-        transition={{ duration: 0.4, ease: "easeInOut" }}
-        className="fixed inset-x-0 top-0 z-50 px-4 pt-4"
-      >
+      <header className="fixed inset-x-0 top-0 z-50 px-4 pt-4">
         <nav
           className={`mx-auto flex max-w-6xl items-center justify-between rounded-2xl px-5 py-3 transition-all duration-500 ${
             scrolled ? "glass shadow-2xl shadow-black/40" : ""
@@ -72,22 +64,23 @@ export default function Navbar() {
               <li key={l.id}>
                 <button
                   onClick={() => go(l.id)}
+                  aria-current={active === l.id ? "true" : undefined}
                   className={`relative rounded-full px-4 py-2 text-sm transition-colors ${
-                    active === l.id
-                      ? "text-white"
-                      : "text-white/60 hover:text-white"
+                    active === l.id ? "font-medium text-white" : "text-white/60 hover:text-white"
                   }`}
                 >
                   {active === l.id && (
                     <motion.span
                       layoutId="nav-pill"
-                      className="absolute inset-0 -z-10 rounded-full bg-white/10"
+                      className="absolute inset-0 -z-10 rounded-full border border-accent-500/40 bg-accent-500/15"
                       transition={{
                         type: "spring",
                         stiffness: 350,
                         damping: 30,
                       }}
-                    />
+                    >
+                      <span className="absolute -bottom-[7px] left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-accent-500" />
+                    </motion.span>
                   )}
                   {l.label}
                 </button>
@@ -129,7 +122,7 @@ export default function Navbar() {
             </button>
           </div>
         </nav>
-      </motion.header>
+      </header>
 
       <AnimatePresence>
         {open && (
@@ -138,7 +131,7 @@ export default function Navbar() {
             animate={{ clipPath: "circle(150% at 100% 0%)" }}
             exit={{ clipPath: "circle(0% at 100% 0%)" }}
             transition={{ duration: 0.7, ease: [0.76, 0, 0.24, 1] }}
-            className="fixed inset-0 z-40 flex flex-col justify-center bg-gradient-to-br from-violet-950 via-ink to-cyan-950 px-8"
+            className="fixed inset-0 z-40 flex flex-col justify-center bg-gradient-to-br from-accent-950 via-ink to-glow-950 px-8"
           >
             {links.map((l, i) => (
               <motion.button

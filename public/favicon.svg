@@ -1,16 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#8b5cf6"/>
-      <stop offset="0.55" stop-color="#6d6af2"/>
-      <stop offset="1" stop-color="#22d3ee"/>
-    </linearGradient>
-    <linearGradient id="shine" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#fff" stop-opacity="0.28"/>
-      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
-    </linearGradient>
-  </defs>
-  <rect width="64" height="64" rx="16" fill="url(#bg)"/>
-  <path d="M0 16a16 16 0 0 1 16-16h32a16 16 0 0 1 16 16v8H0z" fill="url(#shine)"/>
-  <polyline points="17,45 17,19 32,35 47,19 47,45" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1432 1432">
+<defs>
+  <linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2f2f2"/><stop offset="1" stop-color="#b9b9b9"/></linearGradient>
+  <clipPath id="box"><rect x="58" y="60" width="1132" height="770"/></clipPath>
+</defs>
+<rect width="1432" height="1432" rx="315.04" fill="#0b0b0b"/>
+<g transform="translate(92 271)">
+  <g clip-path="url(#box)" fill="none" stroke-linejoin="miter" stroke-miterlimit="20">
+    <path d="M143,830 L143,145 L455,632 L740,145 L905,145 A200 200 0 0 1 905,545 L802,545 Q742 545 742,605 L742,830" stroke="url(#g)" stroke-width="194"/>
+  </g>
+  <path d="M230 300 L455,632 L740,145 L905,145 A200 200 0 0 1 905,545 L802,545 Q742 545 742,605 L742 752" fill="none" stroke="#e01b19" stroke-width="58" stroke-linejoin="miter" stroke-miterlimit="2.2"/>
+</g>
 </svg>

@@ -1,3 +1,5 @@
+"use client";
+
 import { useRef } from "react";
 import { motion, useMotionTemplate, useMotionValue } from "framer-motion";
 import { FiLayout, FiShield, FiFileText, FiGrid, FiBarChart2, FiCalendar } from "react-icons/fi";
@@ -41,14 +43,14 @@ function SpotlightCard({ s, i }) {
         <div className="relative flex h-full min-h-[250px] flex-col rounded-[calc(1.5rem-1px)] bg-panel p-7">
           <motion.span className="absolute inset-0 rounded-[inherit]" style={{ background: glow }} />
           <div className="relative mb-6 flex items-center justify-between">
-            <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-violet-500/25 to-cyan-400/20 text-xl text-violet-200 ring-1 ring-white/10 transition-transform duration-500 group-hover:rotate-6 group-hover:scale-110">
+            <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-accent-500/25 to-glow-400/20 text-xl text-accent-200 ring-1 ring-white/10 transition-transform duration-500 group-hover:rotate-6 group-hover:scale-110">
               <Icon />
             </span>
             <span className="font-display text-sm text-white/25">0{i + 1}</span>
           </div>
           <h3 className="relative font-display text-xl font-semibold">{s.title}</h3>
           <p className="relative mt-3 flex-1 text-[15px] leading-relaxed text-white/60">{s.text}</p>
-          <p className="relative mt-6 border-t border-white/[0.07] pt-4 text-xs uppercase tracking-[0.15em] text-violet-300/80">
+          <p className="relative mt-6 border-t border-white/[0.07] pt-4 text-xs uppercase tracking-[0.15em] text-accent-300/80">
             {s.tag}
           </p>
         </div>

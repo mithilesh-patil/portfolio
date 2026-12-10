@@ -1,3 +1,5 @@
+"use client";
+
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { FiMoon, FiSun } from "react-icons/fi";
@@ -6,13 +8,18 @@ const KEY = "theme";
 const current = () => (document.documentElement.dataset.theme === "light" ? "light" : "dark");
 
 export default function ThemeToggle({ className = "" }) {
-  const [theme, setTheme] = useState(current);
+  // The server can't see the saved theme, so start unknown and read what the
+  // head script applied once mounted; this keeps the first render hydration-safe.
+  const [theme, setTheme] = useState(null);
+
+  useEffect(() => setTheme(current()), []);
 
   useEffect(() => {
+    if (!theme) return;
     const root = document.documentElement;
     if (theme === "light") root.dataset.theme = "light";
     else delete root.dataset.theme;
-    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", theme === "light" ? "#f5f5fa" : "#07070d");
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", theme === "light" ? "#f5f4f3" : "#080808");
     try {
       localStorage.setItem(KEY, theme);
     } catch {

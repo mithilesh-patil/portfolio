@@ -1,3 +1,5 @@
+"use client";
+
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { FiBriefcase, FiLayers, FiGrid, FiBookOpen } from "react-icons/fi";
@@ -51,7 +53,7 @@ export default function About() {
                   data-hover
                   className="group relative flex items-start gap-4 border-white/10 p-6 transition-colors hover:bg-white/[0.03] max-lg:[&:nth-child(-n+2)]:border-b sm:max-lg:[&:nth-child(odd)]:border-r lg:[&:not(:last-child)]:border-r max-sm:[&:not(:last-child)]:border-b"
                 >
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-violet-500/25 to-cyan-400/20 text-lg text-violet-200 ring-1 ring-white/10 transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-110">
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-accent-500/25 to-glow-400/20 text-lg text-accent-200 ring-1 ring-white/10 transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-110">
                     <Icon />
                   </span>
                   <span>

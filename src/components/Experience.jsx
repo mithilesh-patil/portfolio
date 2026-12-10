@@ -1,3 +1,5 @@
+"use client";
+
 import { useRef } from "react";
 import { motion, useScroll } from "framer-motion";
 import { FiBriefcase, FiMapPin, FiCalendar, FiArrowUpRight, FiCheckCircle } from "react-icons/fi";
@@ -17,7 +19,7 @@ export default function Experience() {
           <div className="absolute left-3 top-0 h-full w-px bg-white/10 md:left-6" />
           <motion.div
             style={{ scaleY: scrollYProgress }}
-            className="absolute left-3 top-0 h-full w-px origin-top bg-gradient-to-b from-violet-500 via-fuchsia-500 to-cyan-400 md:left-6"
+            className="absolute left-3 top-0 h-full w-px origin-top bg-gradient-to-b from-accent-500 via-glow-300 to-glow-400 md:left-6"
           />
 
           {experience.map((e) => (
@@ -26,19 +28,19 @@ export default function Experience() {
                 initial={{ scale: 0 }}
                 whileInView={{ scale: 1 }}
                 viewport={{ once: true }}
-                className="absolute -left-[34px] top-8 flex h-6 w-6 items-center justify-center rounded-full bg-gradient-to-br from-violet-500 to-cyan-400 md:-left-[50px]"
+                className="absolute -left-[34px] top-8 flex h-6 w-6 items-center justify-center rounded-full bg-gradient-to-br from-accent-500 to-glow-400 md:-left-[50px]"
               >
-                <span className="absolute h-full w-full animate-ping rounded-full bg-violet-500/50" />
+                <span className="absolute h-full w-full animate-ping rounded-full bg-accent-500/50" />
               </motion.span>
 
               <Reveal>
                 <div className="overflow-hidden rounded-[2rem] border border-white/10 bg-panel/80">
                   {/* header */}
                   <div className="relative border-b border-white/10 p-6 md:p-10">
-                    <div className="absolute -right-24 -top-24 h-64 w-64 rounded-full bg-violet-600/20 blur-3xl" />
+                    <div className="absolute -right-24 -top-24 h-64 w-64 rounded-full bg-accent-600/20 blur-3xl" />
                     <div className="relative flex flex-col justify-between gap-4 md:flex-row md:items-start">
                       <div className="flex items-start gap-4">
-                        <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-violet-500 to-cyan-400 font-display text-xl font-bold text-snow">
+                        <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-accent-500 to-glow-400 font-display text-xl font-bold text-on-accent">
                           D
                         </span>
                         <div>
@@ -75,7 +77,7 @@ export default function Experience() {
                             transition={{ delay: i * 0.06 }}
                             className="flex gap-3 text-[15px] leading-relaxed text-white/75"
                           >
-                            <FiCheckCircle className="mt-1 shrink-0 text-violet-400" />
+                            <FiCheckCircle className="mt-1 shrink-0 text-accent-400" />
                             {h}
                           </motion.li>
                         ))}
@@ -86,7 +88,7 @@ export default function Experience() {
                       <div>
                         <p className="mb-4 text-xs uppercase tracking-[0.25em] text-white/40">Products delivered</p>
                         <div className="space-y-2.5">
-                          {projects.map((p, i) => (
+                          {projects.filter((p) => !p.live).map((p, i) => (
                             <motion.button
                               key={p.title}
                               type="button"
@@ -97,7 +99,7 @@ export default function Experience() {
                               transition={{ delay: 0.2 + i * 0.08 }}
                               className="group flex w-full items-center gap-3 rounded-xl border border-white/[0.07] bg-white/[0.02] p-3 text-left transition-colors hover:border-white/20 hover:bg-white/[0.05]"
                             >
-                              <span className="h-9 w-1 rounded-full" style={{ background: p.accent }} />
+                              <span className="h-9 w-1 rounded-full bg-gradient-to-b from-accent-500 to-glow-400" />
                               <span className="flex-1">
                                 <span className="block text-sm font-medium text-white/90">{p.title}</span>
                                 <span className="block text-xs text-white/45">{p.domain}</span>

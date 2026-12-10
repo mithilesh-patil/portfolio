@@ -1,3 +1,5 @@
+"use client";
+
 import { useEffect, useState } from "react";
 import { motion, useMotionValue, useScroll, useSpring, useTransform } from "framer-motion";
 import { FiArrowDownRight, FiDownload } from "react-icons/fi";
@@ -34,7 +36,7 @@ function Typewriter({ words }) {
   return (
     <span>
       {text}
-      <span className="blink ml-0.5 text-cyan-300">|</span>
+      <span className="blink ml-0.5 text-glow-300">|</span>
     </span>
   );
 }
@@ -82,18 +84,18 @@ function AvatarCard({ ready, mx, my }) {
       className="relative mx-auto h-[400px] w-[300px] sm:h-[460px] sm:w-[345px]"
     >
       {/* glow behind the photo */}
-      <div className="absolute inset-6 rounded-[2.5rem] bg-gradient-to-br from-violet-600/50 to-cyan-500/40 blur-3xl" />
+      <div className="absolute inset-6 rounded-[2.5rem] bg-gradient-to-br from-accent-600/50 to-glow-500/40 blur-3xl" />
 
       {/* gradient spinning border */}
       <div className="absolute inset-0 overflow-hidden rounded-[2.5rem] p-[3px]">
-        <div className="spin-slow absolute -inset-1/2 bg-[conic-gradient(from_0deg,#8b5cf6,#22d3ee,#f0abfc,#8b5cf6)]" />
+        <div className="spin-slow absolute -inset-1/2 bg-[conic-gradient(from_0deg,#d41514,#cdcbca,#7a0c0b,#ff6a5c,#d41514)]" />
         <div className="group relative h-full w-full overflow-hidden rounded-[calc(2.5rem-3px)] bg-ink">
           <img
             src={profile.photo}
             alt={profile.fullName}
             fetchPriority="high"
             decoding="async"
-            className="h-full w-full object-cover object-[50%_25%] transition-transform duration-700 group-hover:scale-105"
+            className="h-full w-full object-cover object-[50%_42%] transition-transform duration-700 group-hover:scale-105"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/10 to-transparent" />
           <div className="absolute inset-x-4 bottom-4 rounded-2xl border border-white/10 bg-black/40 px-4 py-3 backdrop-blur-md">
@@ -109,11 +111,20 @@ function AvatarCard({ ready, mx, my }) {
       {chips.map((c) => (
         <motion.div
           key={c.label}
-          className={`glass absolute ${c.pos} z-10 hidden items-center sm:flex gap-2 rounded-xl px-3 py-2 text-sm shadow-xl shadow-black/40`}
+          className={`absolute ${c.pos} z-10 flex items-center gap-2 rounded-full border bg-panel/90 py-1.5 pl-1.5 pr-3.5 text-xs font-semibold text-white backdrop-blur-md sm:gap-2.5 sm:py-2 sm:pl-2 sm:pr-4 sm:text-sm`}
+          style={{
+            borderColor: `color-mix(in oklab, ${c.color} 55%, transparent)`,
+            boxShadow: `0 10px 30px -8px color-mix(in oklab, ${c.color} 55%, transparent), 0 8px 24px -10px rgba(0,0,0,0.6)`,
+          }}
           animate={{ y: [0, -12, 0] }}
           transition={{ duration: 3.2, repeat: Infinity, ease: "easeInOut", delay: c.delay }}
         >
-          <c.icon style={{ color: c.color }} />
+          <span
+            className="flex h-6 w-6 items-center justify-center rounded-full text-[13px] sm:h-7 sm:w-7 sm:text-[15px]"
+            style={{ background: `color-mix(in oklab, ${c.color} 18%, transparent)`, color: c.color }}
+          >
+            <c.icon />
+          </span>
           {c.label}
         </motion.div>
       ))}
@@ -137,9 +148,10 @@ export default function Hero({ ready }) {
 
   // The scroll fade only suits the one-screen desktop hero. On stacked layouts the
   // hero is far taller than 500px, so fading it left the photo as a blank gap.
-  const [fadeOnScroll, setFadeOnScroll] = useState(() => window.matchMedia("(min-width: 1024px)").matches);
+  const [fadeOnScroll, setFadeOnScroll] = useState(false);
   useEffect(() => {
     const mq = window.matchMedia("(min-width: 1024px)");
+    setFadeOnScroll(mq.matches);
     const onChange = (e) => setFadeOnScroll(e.matches);
     mq.addEventListener("change", onChange);
     return () => mq.removeEventListener("change", onChange);
@@ -159,11 +171,11 @@ export default function Hero({ ready }) {
       <div className="grid-bg absolute inset-0" />
       <motion.div
         style={{ x: b1x, y: b1y }}
-        className="absolute -left-32 top-10 h-[480px] w-[480px] rounded-full bg-violet-600/30 blur-[120px]"
+        className="absolute -left-32 top-10 h-[480px] w-[480px] rounded-full bg-accent-600/30 blur-[120px]"
       />
       <motion.div
         style={{ x: b2x, y: b2y }}
-        className="absolute -right-20 bottom-0 h-[420px] w-[420px] rounded-full bg-cyan-500/20 blur-[120px]"
+        className="absolute -right-20 bottom-0 h-[420px] w-[420px] rounded-full bg-glow-500/20 blur-[120px]"
       />
 
       <motion.div
@@ -175,9 +187,9 @@ export default function Hero({ ready }) {
             initial={{ opacity: 0, x: -20 }}
             animate={ready ? { opacity: 1, x: 0 } : {}}
             transition={{ delay: 0.15 }}
-            className="mb-4 flex items-center gap-3 font-display text-xs uppercase tracking-[0.2em] sm:text-sm sm:tracking-[0.3em] text-violet-300"
+            className="mb-4 flex items-center gap-3 font-display text-xs uppercase tracking-[0.2em] sm:text-sm sm:tracking-[0.3em] text-accent-300"
           >
-            <span className="h-px w-8 bg-gradient-to-r from-violet-400 to-transparent" />
+            <span className="h-px w-8 bg-gradient-to-r from-accent-400 to-transparent" />
             Frontend Developer · ReactJS
           </motion.p>
 
@@ -209,9 +221,9 @@ export default function Hero({ ready }) {
                   onClick={() => scrollTo("#projects")}
                   className="group relative flex items-center gap-2 overflow-hidden rounded-full bg-white px-7 py-4 font-semibold text-black"
                 >
-                  <span className="absolute inset-0 translate-y-full bg-gradient-to-r from-violet-500 to-cyan-400 transition-transform duration-500 group-hover:translate-y-0" />
-                  <span className="relative transition-colors group-hover:text-snow">View my work</span>
-                  <FiArrowDownRight className="relative transition-transform duration-300 group-hover:rotate-[-45deg] group-hover:text-snow" />
+                  <span className="absolute inset-0 translate-y-full bg-gradient-to-r from-accent-500 to-glow-400 transition-transform duration-500 group-hover:translate-y-0" />
+                  <span className="relative transition-colors group-hover:text-on-accent">View my work</span>
+                  <FiArrowDownRight className="relative transition-transform duration-300 group-hover:rotate-[-45deg] group-hover:text-on-accent" />
                 </button>
               </Magnetic>
               <Magnetic>
@@ -237,7 +249,7 @@ export default function Hero({ ready }) {
                     initial={{ opacity: 0, y: 20 }}
                     animate={ready ? { opacity: 1, y: 0 } : {}}
                     transition={{ delay: 1.3 + i * 0.1 }}
-                    className="glass flex h-12 w-12 items-center justify-center rounded-full text-lg text-white/80 transition-colors hover:bg-gradient-to-br hover:from-violet-500 hover:to-cyan-400 hover:text-snow"
+                    className="glass flex h-12 w-12 items-center justify-center rounded-full text-lg text-white/80 transition-colors hover:bg-gradient-to-br hover:from-accent-500 hover:to-glow-400 hover:text-on-accent"
                   >
                     <s.icon />
                   </motion.a>

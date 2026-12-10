@@ -1,3 +1,5 @@
+"use client";
+
 import { motion } from "framer-motion";
 import { SiReact, SiNextdotjs, SiJavascript, SiHtml5, SiCss, SiTailwindcss, SiGit, SiBootstrap } from "react-icons/si";
 import {
@@ -65,7 +67,7 @@ export default function Skills() {
         {Object.entries(skills).map(([group, list], gi) => (
           <Reveal key={group} delay={gi * 0.15}>
             <h3 className="mb-5 flex items-center gap-3 font-display text-lg text-white/80">
-              <span className="h-2 w-2 rounded-full bg-gradient-to-r from-violet-500 to-cyan-400" />
+              <span className="h-2 w-2 rounded-full bg-gradient-to-r from-accent-500 to-glow-400" />
               {group}
             </h3>
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">

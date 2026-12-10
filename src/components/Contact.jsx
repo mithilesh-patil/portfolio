@@ -1,3 +1,5 @@
+"use client";
+
 import { useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { FiAlertCircle, FiArrowUpRight, FiCheck, FiLoader, FiSend } from "react-icons/fi";
@@ -45,7 +47,7 @@ function Field({ as = "input", label, name, error, valid, hint, inputRef, shake,
     ? "border-red-400/70 bg-red-400/[0.04] focus:border-red-400"
     : valid
       ? "border-emerald-400/40 focus:border-emerald-400/70"
-      : "border-white/10 focus:border-violet-400/70";
+      : "border-white/10 focus:border-accent-400/70";
   return (
     <div>
       <motion.label
@@ -67,7 +69,7 @@ function Field({ as = "input", label, name, error, valid, hint, inputRef, shake,
           className={`pointer-events-none absolute left-4 top-2 text-[11px] uppercase tracking-widest transition-all peer-placeholder-shown:top-4 peer-placeholder-shown:text-sm peer-placeholder-shown:normal-case peer-placeholder-shown:tracking-normal peer-focus:top-2 peer-focus:text-[11px] peer-focus:uppercase peer-focus:tracking-widest ${
             error
               ? "text-red-300 peer-focus:text-red-300"
-              : "text-white/40 peer-focus:text-violet-300"
+              : "text-white/40 peer-focus:text-accent-300"
           }`}
         >
           {label}
@@ -184,12 +186,12 @@ export default function Contact() {
 
   return (
     <section id="contact" className="relative overflow-hidden px-6 py-16 md:py-32">
-      <div className="absolute left-1/2 top-1/4 h-[500px] w-[800px] -translate-x-1/2 rounded-full bg-violet-600/15 blur-[140px]" />
+      <div className="absolute left-1/2 top-1/4 h-[500px] w-[800px] -translate-x-1/2 rounded-full bg-accent-600/15 blur-[140px]" />
 
       <div className="relative mx-auto max-w-6xl">
         <div className="mb-10 text-center md:mb-16">
           <Reveal>
-            <p className="font-display text-xs uppercase tracking-[0.2em] sm:text-sm sm:tracking-[0.3em] text-violet-300">
+            <p className="font-display text-xs uppercase tracking-[0.2em] sm:text-sm sm:tracking-[0.3em] text-accent-300">
               08 — Contact
             </p>
           </Reveal>
@@ -210,14 +212,14 @@ export default function Contact() {
           <div className="grid overflow-hidden rounded-[2rem] border border-white/10 bg-panel/80 backdrop-blur-xl lg:grid-cols-[1fr_1.2fr]">
             {/* left: info */}
             <div className="relative overflow-hidden border-b border-white/10 p-8 md:p-10 lg:border-b-0 lg:border-r">
-              <div className="absolute -left-20 -top-20 h-60 w-60 rounded-full bg-violet-500/20 blur-3xl" />
+              <div className="absolute -left-20 -top-20 h-60 w-60 rounded-full bg-accent-500/20 blur-3xl" />
               <div className="relative">
                 <div className="flex items-center gap-4">
                   <img
-                    src={profile.photo}
+                    src={profile.avatar}
                     alt={profile.fullName}
                     loading="lazy"
-                    className="h-16 w-16 rounded-2xl object-cover object-[50%_20%] ring-2 ring-violet-400/40"
+                    className="h-16 w-16 rounded-2xl object-cover ring-2 ring-accent-400/40"
                   />
                   <div>
                     <p className="font-display text-xl font-semibold">{profile.name}</p>
@@ -239,7 +241,7 @@ export default function Contact() {
                         {...linkProps(c)}
                         className="group flex items-center gap-4 rounded-2xl p-3 transition-colors hover:bg-white/[0.05]"
                       >
-                        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white/5 text-violet-300 transition-all duration-300 group-hover:bg-gradient-to-br group-hover:from-violet-500 group-hover:to-cyan-400 group-hover:text-snow">
+                        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white/5 text-accent-300 transition-all duration-300 group-hover:bg-gradient-to-br group-hover:from-accent-500 group-hover:to-glow-400 group-hover:text-on-accent">
                           <c.icon />
                         </span>
                         <span className="min-w-0 flex-1">
@@ -335,7 +337,7 @@ export default function Contact() {
                 type="submit"
                 disabled={status === "sending"}
                 whileTap={{ scale: 0.97 }}
-                className="group relative mt-2 flex w-full disabled:cursor-wait disabled:opacity-70 items-center justify-center gap-2 overflow-hidden rounded-xl bg-gradient-to-r from-violet-500 to-cyan-400 py-4 font-semibold text-snow shadow-lg shadow-violet-500/25"
+                className="group relative mt-2 flex w-full disabled:cursor-wait disabled:opacity-70 items-center justify-center gap-2 overflow-hidden rounded-xl bg-gradient-to-r from-accent-500 to-glow-400 py-4 font-semibold text-on-accent shadow-lg shadow-accent-500/25"
               >
                 <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/30 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
                 {status === "sending" ? (

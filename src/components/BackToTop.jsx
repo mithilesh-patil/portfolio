@@ -1,3 +1,5 @@
+"use client";
+
 import { useState } from "react";
 import { AnimatePresence, motion, useMotionValueEvent, useScroll, useSpring } from "framer-motion";
 import { FiArrowUp } from "react-icons/fi";
@@ -42,8 +44,8 @@ export default function BackToTop() {
             />
             <defs>
               <linearGradient id="btt" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stopColor="#8b5cf6" />
-                <stop offset="1" stopColor="#22d3ee" />
+                <stop offset="0" stopColor="#d41514" />
+                <stop offset="1" stopColor="#ff6a5c" />
               </linearGradient>
             </defs>
           </svg>

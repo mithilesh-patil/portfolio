@@ -1,6 +1,8 @@
+"use client";
+
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useScroll, useTransform } from "framer-motion";
-import { FiCheck, FiLock, FiMaximize2, FiX } from "react-icons/fi";
+import { FiArrowUpRight, FiCheck, FiGlobe, FiLock, FiMaximize2, FiX } from "react-icons/fi";
 import { projects } from "../data";
 import { SectionTitle, TiltCard } from "./ui";
 
@@ -16,7 +18,7 @@ function BrowserShot({ p, onOpen }) {
         <span className="h-2.5 w-2.5 rounded-full bg-yellow-400/80" />
         <span className="h-2.5 w-2.5 rounded-full bg-green-400/80" />
         <span className="ml-3 min-w-0 flex-1 truncate rounded-md bg-white/5 px-3 py-0.5 text-[11px] text-white/40">
-          {p.title.toLowerCase().replace(/\s+/g, "-")}.app/dashboard
+          {p.live ? p.live.replace(/^https?:\/\//, "") : `${p.title.toLowerCase().replace(/\s+/g, "-")}.app/dashboard`}
         </span>
       </div>
       <div className="relative aspect-[16/9] overflow-hidden bg-white">
@@ -95,14 +97,13 @@ function ProjectCard({ p, i, total, progress, onOpen }) {
         <TiltCard className="group rounded-[2rem]">
           <div className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-panel p-6 shadow-2xl shadow-black/60 md:p-8">
             <div
-              className="absolute -right-20 -top-20 h-72 w-72 rounded-full opacity-30 blur-[100px]"
-              style={{ background: p.accent }}
+              className="absolute -right-20 -top-20 h-72 w-72 rounded-full bg-accent-500 opacity-30 blur-[100px]"
             />
             <div className="relative grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] lg:gap-10">
               <div className="flex min-w-0 flex-col">
                 <div className="mb-4 flex items-center gap-3">
                   <span className="font-display text-sm text-white/40">0{i + 1} / 0{total}</span>
-                  <span className={`rounded-full bg-gradient-to-r ${p.color} px-3 py-1 text-xs font-semibold text-black`}>
+                  <span className="rounded-full bg-gradient-to-r from-accent-500 to-glow-400 px-3 py-1 text-xs font-semibold text-on-accent">
                     {p.domain}
                   </span>
                 </div>
@@ -118,7 +119,7 @@ function ProjectCard({ p, i, total, progress, onOpen }) {
                       transition={{ delay: 0.1 + k * 0.08 }}
                       className="flex gap-3 text-sm leading-relaxed text-white/75"
                     >
-                      <FiCheck className="mt-1 shrink-0" style={{ color: p.accent }} />
+                      <FiCheck className="mt-1 shrink-0 text-accent-300" />
                       {pt}
                     </motion.li>
                   ))}
@@ -135,9 +136,26 @@ function ProjectCard({ p, i, total, progress, onOpen }) {
                   ))}
                 </div>
                 <div className="mt-auto flex items-center border-t border-white/10 pt-4">
-                  <span className="flex items-center gap-2 text-xs text-white/45">
-                    <FiLock /> Private client project · built at DCPL
-                  </span>
+                  {p.live ? (
+                    <div className="flex w-full flex-wrap items-center justify-between gap-3">
+                      <span className="flex items-center gap-2 text-xs text-white/45">
+                        <FiGlobe /> Live website
+                      </span>
+                      <a
+                        href={p.live}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="group/live flex items-center gap-2 rounded-full bg-gradient-to-r from-accent-500 to-glow-400 px-4 py-2 text-sm font-semibold text-on-accent transition-transform hover:scale-[1.04]"
+                      >
+                        Visit live site
+                        <FiArrowUpRight className="transition-transform group-hover/live:translate-x-0.5 group-hover/live:-translate-y-0.5" />
+                      </a>
+                    </div>
+                  ) : (
+                    <span className="flex items-center gap-2 text-xs text-white/45">
+                      <FiLock /> Private client project · built at DCPL
+                    </span>
+                  )}
                 </div>
               </div>
             </div>
@@ -156,7 +174,7 @@ export default function Projects() {
   return (
     <section id="projects" className="relative px-6 pt-16 md:pt-32">
       <div className="mx-auto max-w-6xl">
-        <SectionTitle index="04" kicker="Selected work" title="Enterprise panels, built to scale." />
+        <SectionTitle index="04" kicker="Selected work" title="Enterprise panels & live websites." />
         <div ref={ref} className="relative pb-12 md:pb-24">
           {projects.map((p, i) => (
             <ProjectCard
