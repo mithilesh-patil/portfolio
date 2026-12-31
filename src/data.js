@@ -7,23 +7,22 @@ export const profile = {
   phone: "+91 9925147151",
   // LinkedIn -> apni profile kholo -> browser address bar se URL copy karke yaha paste karo
   linkedin: "https://www.linkedin.com/in/mithilesh-patil28/",
-  // GitHub abhi khali hai -> jab profile bana lo tab "https://github.com/username" daal do, button apne aap dikhne lagega
-  github: "",
+  github: "https://github.com/mithilesh-patil",
   whatsapp: "https://wa.me/919925147151?text=Hi%20Mithilesh%2C%20I%20saw%20your%20portfolio!",
   location: "Surat, Gujarat",
   mapUrl: "https://www.google.com/maps/search/?api=1&query=Surat%2C%20Gujarat",
   // Contact form key comes from .env (NEXT_PUBLIC_WEB3FORMS_KEY). Empty -> form opens the mail app.
   web3formsKey: process.env.NEXT_PUBLIC_WEB3FORMS_KEY || "",
-  resume: "/Mithilesh_Patil_Resume.pdf?v=5",
+  resume: "/Mithilesh_Patil_Resume.pdf?v=6",
   photo: "/photo.jpg",
   // square head-and-shoulders crop for small avatars
   avatar: "/avatar.jpg",
   summary:
-    "Frontend Developer at DCPL Technology Pvt. Ltd., building scalable ReactJS applications and enterprise-grade admin panels across CRM, logistics, banking and healthcare. I care about clean component architecture, airtight RBAC, smooth real-time UI and responsive Bootstrap-powered interfaces.",
+    "Frontend Developer with 1+ year of professional experience building enterprise-grade ReactJS admin panels at DCPL Technology across CRM, logistics, banking and healthcare. I care about clean component architecture, airtight RBAC, multi-step business workflows and fast in-browser PDF / Excel reports.",
 };
 
 export const glance = [
-  { icon: "briefcase", title: "DCPL Technology", text: "Frontend Developer · Sep 2025 – Present" },
+  { icon: "briefcase", title: "DCPL Technology", text: "Frontend Developer · Sep 2025 – Dec 2026" },
   { icon: "layers", title: "4 Admin Panels", text: "Built and shipped to production" },
   { icon: "grid", title: "4 Industries", text: "Logistics · CRM · Banking · Healthcare" },
   { icon: "book", title: "B.Tech — IT", text: "CGPIT, Bardoli · Class of 2023" },
@@ -69,16 +68,16 @@ export const services = [
 ];
 
 export const skills = {
-  Frontend: ["ReactJS", "NextJS", "JavaScript", "HTML5", "CSS3", "Bootstrap", "Tailwind CSS", "Responsive UI"],
+  Frontend: ["ReactJS", "NextJS", "JavaScript", "HTML5", "CSS3", "Tailwind CSS", "Bootstrap", "Redux Toolkit"],
   "Tools & Practices": [
     "Git",
     "REST APIs",
-    "State Mgmt",
+    "Axios",
+    "Formik / Yup",
     "RBAC",
     "PDF Reports",
     "Excel Export",
     "Agile / Scrum",
-    "Dashboards",
   ],
 };
 
@@ -90,12 +89,14 @@ export const projects = [
     blurb: "End-to-end freight & clearing job management for a logistics business.",
     points: [
       "Freight & Clearing Job Management with multi-step workflows, booking management and real-time document tracking.",
+      "DGFT licensing module (IEC, RCMC, EPCG) and a Clearing Tools suite — Ground Rent, Polar List, Daily Status Report, Job Estimates and GST / IEC checks.",
+      "Document management with in-browser PDF tools, OCR field extraction, PDF / Excel exports and automated email reports.",
       "Quotation Management module with dynamic filtering, version control and instant Excel report generation.",
       "Custom data tables with persistent search filters, sorting and pagination across modules.",
       "Secure RBAC with precise feature-level permissions for every user role.",
       "Scalable global state with persistent sessions and seamless API integration.",
     ],
-    tags: ["React", "RBAC", "Excel Export", "Global State", "REST API"],
+    tags: ["React", "RBAC", "OCR", "PDF / Excel", "Global State"],
   },
   {
     title: "CRM Admin Panel",
@@ -121,7 +122,7 @@ export const projects = [
       "Interactive analytics dashboards giving branch managers real-time sales & payment insights.",
       "Rich-text editing tools embedded in admin workflows for communication and configuration.",
     ],
-    tags: ["React", "Dashboards", "Doc Generation", "Rich Text", "Analytics"],
+    tags: ["React", "Dashboards", "Doc Generation", "CKEditor", "Analytics"],
   },
   {
     title: "Appointment Admin Panel",
@@ -134,7 +135,7 @@ export const projects = [
       "Automated follow-up workflows with customizable email / SMS reminders to reduce no-shows.",
       "Dynamic patient forms wired to centralised state for instant, secure sync.",
     ],
-    tags: ["React", "Drag & Drop", "Calendar", "Automation", "Forms"],
+    tags: ["React", "FullCalendar", "Drag & Drop", "Automation", "Forms"],
   },
   // Projects with a `live` URL are public websites (not DCPL work): the card links to the
   // live site, and they are left out of the DCPL "Products delivered" list.
@@ -172,16 +173,17 @@ export const projects = [
 
 export const experience = [
   {
-    role: "Frontend Developer (ReactJS)",
+    role: "Frontend Developer (React.js)",
     company: "DCPL Technology Private Limited",
     place: "Surat, Gujarat",
-    period: "Sep 2025 — Present",
+    period: "Sep 2025 — Dec 2026",
     type: "Full-time",
     summary:
-      "Building enterprise-grade admin panels end-to-end for clients in logistics, sales, banking and healthcare — owning UI architecture, API integration, access control and document generation.",
+      "Built enterprise-grade admin panels end-to-end for clients in logistics, sales, banking and healthcare — owning UI architecture, API integration, access control and document generation.",
     highlights: [
       "Delivered 4 production admin panels across logistics, CRM, banking and healthcare domains.",
       "Designed a reusable RBAC system with feature-level permissions shared across products.",
+      "Built a DGFT licensing module and Clearing Tools suite with OCR field extraction, in-browser PDF tools and automated email reports.",
       "Built custom data tables with persistent search filters, sorting and pagination used in every module.",
       "Engineered quotation engines with multi-version history, automated tax calculation and PDF / Excel output.",
       "Created an in-browser document engine for banking proformas, invoices and reports.",
@@ -189,7 +191,7 @@ export const experience = [
       "Developed a drag-and-drop appointment calendar with automated email / SMS follow-ups.",
       "Integrated analytics dashboards and rich-text editors into day-to-day admin workflows.",
     ],
-    stack: ["ReactJS", "NextJS", "JavaScript ES6+", "Bootstrap", "Tailwind CSS", "REST APIs", "Git", "Agile / Scrum"],
+    stack: ["ReactJS", "NextJS", "JavaScript ES6+", "Redux Toolkit", "Axios", "Formik / Yup", "FullCalendar", "CKEditor", "Tailwind CSS", "Bootstrap", "Git", "Agile / Scrum"],
   },
 ];
 

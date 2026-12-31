@@ -101,7 +101,7 @@ function AvatarCard({ ready, mx, my }) {
           <div className="absolute inset-x-4 bottom-4 rounded-2xl border border-white/10 bg-black/40 px-4 py-3 backdrop-blur-md">
             <div>
               <p className="font-display text-base font-semibold">{profile.name}</p>
-              <p className="text-xs text-white/60">Frontend Developer · DCPL</p>
+              <p className="text-xs text-white/60">Frontend Developer · React.js</p>
             </div>
           </div>
         </div>
@@ -211,7 +211,7 @@ export default function Hero({ ready }) {
               </span>
             </p>
             <p className="mt-4 max-w-xl text-lg leading-relaxed text-white/60">
-              ReactJS developer at <span className="text-white">DCPL Technology</span>, shipping RBAC-secured
+              ReactJS developer with <span className="text-white">1+ year of experience</span> building RBAC-secured
               dashboards, smart data tables and instant PDF / Excel reports that real teams use every day.
             </p>
 

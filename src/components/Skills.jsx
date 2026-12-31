@@ -1,16 +1,14 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { SiReact, SiNextdotjs, SiJavascript, SiHtml5, SiCss, SiTailwindcss, SiGit, SiBootstrap } from "react-icons/si";
+import { SiReact, SiNextdotjs, SiJavascript, SiHtml5, SiCss, SiTailwindcss, SiGit, SiBootstrap, SiRedux, SiAxios } from "react-icons/si";
 import {
   FiShield,
-  FiDatabase,
   FiLink,
   FiFileText,
   FiUsers,
-  FiSmartphone,
   FiGrid,
-  FiBarChart2,
+  FiCheckSquare,
 } from "react-icons/fi";
 import { skills } from "../data";
 import { Reveal, SectionTitle } from "./ui";
@@ -23,15 +21,15 @@ const icons = {
   CSS3: [SiCss, "#2965f1"],
   Bootstrap: [SiBootstrap, "#8b5cf6"],
   "Tailwind CSS": [SiTailwindcss, "#38bdf8"],
-  "Responsive UI": [FiSmartphone, "#f472b6"],
+  "Redux Toolkit": [SiRedux, "#a78bfa"],
   Git: [SiGit, "#f05032"],
   "REST APIs": [FiLink, "#22d3ee"],
-  "State Mgmt": [FiDatabase, "#f472b6"],
+  Axios: [SiAxios, "#a78bfa"],
+  "Formik / Yup": [FiCheckSquare, "#f472b6"],
   RBAC: [FiShield, "#34d399"],
   "PDF Reports": [FiFileText, "#f87171"],
   "Excel Export": [FiGrid, "#22c55e"],
   "Agile / Scrum": [FiUsers, "#a78bfa"],
-  Dashboards: [FiBarChart2, "#fbbf24"],
 };
 
 function SkillCard({ name, i }) {
